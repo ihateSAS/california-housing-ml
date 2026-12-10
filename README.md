@@ -15,6 +15,12 @@ A random forest regression analysis of California census block-group housing val
 
 These are historical outputs from the supplied analysis, not a newly executed run. Median income ranks highest by permutation importance and increase in node purity. Housing age and coordinates also rank highly by permutation importance. Importance is predictive, not causal.
 
+## Visualizations
+
+The analysis produces four PNG figures: numeric histograms, numeric boxplots, boxplots grouped by ocean proximity, and random forest variable importance. The [Reproduce figures workflow](https://github.com/ihateSAS/california-housing-ml/actions/workflows/reproduce.yml) regenerates these from the R analysis and commits them to the `figures/` directory on a successful run. Recorded metrics remain separate from newly generated results.
+
+The raw housing variables show right-skewed count and income distributions. Inland block groups generally have lower median house values than coastal categories. Median income has the strongest observed association with housing value (Pearson r approximately 0.69). The island category has only five observations and should not be interpreted as representative.
+
 ## Workflow
 
 - Inspect distributions, missing values, correlations and location groups.
@@ -47,4 +53,4 @@ The original pipeline estimates the imputation median and scaling parameters bef
 
 ## Dataset attribution
 
-The underlying data trace to the 1990 California census and R. Kelley Pace and Ronald Barry, “Sparse Spatial Autoregressions,” *Statistics & Probability Letters*, 33(3), 291–297 (1997). The supplied CSV exactly matches the Git blob of the [housing dataset distributed with Hands-On Machine Learning](https://github.com/ageron/handson-ml2/blob/master/datasets/housing/housing.csv). Confirm the CSV's redistribution terms before publishing it publicly. No license is asserted for third-party data.
+The underlying data trace to the 1990 California census and R. Kelley Pace and Ronald Barry, “Sparse Spatial Autoregressions,” *Statistics & Probability Letters*, 33(3), 291–297 (1997). The supplied CSV exactly matches the Git blob of the [housing dataset distributed with Hands-On Machine Learning](https://github.com/ageron/handson-ml2/blob/master/datasets/housing/housing.csv). The upstream repository declares Apache-2.0; a copy of its license is preserved in [data/UPSTREAM-LICENSE.txt](data/UPSTREAM-LICENSE.txt). The dataset-specific documentation does not explicitly grant a separate redistribution license for the underlying source data. No new license is asserted for third-party data; confirm applicable terms before public release. The original code is not being assigned an open-source license without the author's choice.
