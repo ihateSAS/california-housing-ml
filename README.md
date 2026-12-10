@@ -13,7 +13,7 @@ A random forest regression analysis of California census block-group housing val
 | Test RMSE | $48,438.45 |
 | Out-of-bag variance explained | 81.56% |
 
-These are historical outputs from the supplied analysis, not a newly executed run. Median income ranks highest by permutation importance and increase in node purity. Housing age and coordinates also rank highly by permutation importance. Importance is predictive, not causal.
+These are historical outputs from the supplied analysis. A GitHub Actions rerun on December 10, 2026 reproduced the model closely: test RMSE $48,460.42, out-of-bag RMSE $49,815.66, and 81.57% out-of-bag variance explained. Median income ranks highest by permutation importance and increase in node purity. Housing age and coordinates also rank highly by permutation importance. Importance is predictive, not causal.
 
 ## Visualizations
 
@@ -43,7 +43,7 @@ Then run:
 Rscript R/housing_regression.R
 ```
 
-The script reads `data/housing.csv` and writes fresh figures and metrics to `results/generated/`. Package and R versions of the original run were not recorded; results may vary across versions. The repackaged R script has not been executed in the preparation environment.
+The script reads `data/housing.csv` and writes fresh figures and metrics to `results/generated/`. Package and R versions of the original run were not recorded; results may vary across versions. The repackaged script completed successfully on a GitHub Actions Linux runner.
 
 ## Data and limitations
 
