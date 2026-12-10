@@ -1,0 +1,9 @@
+metric,value
+observations,20640
+training_rows,14448
+test_rows,6192
+number_of_trees,500
+oob_mse,2482800010
+oob_rmse,49827.70
+test_rmse,48438.45
+oob_variance_explained_pct,81.56
