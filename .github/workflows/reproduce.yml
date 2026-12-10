@@ -1,0 +1,31 @@
+name: Reproduce figures
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'R/**'
+      - '.github/workflows/reproduce.yml'
+permissions:
+  contents: write
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: r-lib/actions/setup-r@v2
+      - name: Install dependencies
+        run: Rscript -e 'install.packages(c("e1071", "randomForest"), repos="https://cloud.r-project.org")'
+      - name: Run analysis
+        run: Rscript R/housing_regression.R
+      - name: Commit regenerated figures
+        run: |
+          mkdir -p figures
+          cp results/generated/*.png figures/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add figures/
+          if ! git diff --cached --quiet; then
+            git commit -m "Regenerate analysis figures"
+            git push
+          fi
